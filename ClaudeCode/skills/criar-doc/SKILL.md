@@ -62,6 +62,20 @@ Para tabelas e gráficos de resultado:
 
 Se a origem de um valor não for conhecida, **não invente**: pergunte ao usuário ou marque o trecho no texto como pendente de confirmação.
 
+## Regra: não cite arquivos feitos para a IA
+
+**Nunca cite, mencione nem coloque link para arquivos de apoio à inteligência artificial.** Eles guardam contexto, anotações e instruções para o agente, e não são para o leitor. Além disso, costumam ficar só na máquina do usuário, então o link nem abriria. São eles:
+- a pasta `DOCS/` da raiz do projeto, que guarda os detalhes do `CONTEXTO.md`;
+- `CLAUDE.md`, `CONTEXTO.md`, `CONTEXTO.arquivo.md`, `AGENTS.md` e arquivos parecidos;
+- as pastas `.claude/` e `.cursor/`, skills, prompts e scripts que só o agente usa.
+
+Você pode ler esses arquivos para entender o projeto. O que muda é como a informação entra no documento:
+- Se o leitor precisa da informação, escreva-a no próprio documento.
+- Se for preciso dizer de onde veio um resultado, cite a fonte original: o código, os dados, o relatório gerado, o artigo ou o PDF. Se um número só existe num desses arquivos, refaça a medida a partir da fonte original ou pergunte ao usuário.
+- Se um comando do documento depende de um script que está nessas pastas, mova o script para uma pasta pública do projeto, com a concordância do usuário, ou tire o comando.
+
+Uma pasta de documentação pública, feita para pessoas e versionada com o projeto (como um `docs/` de manual), pode ser citada normalmente. Na dúvida, veja se ela está no controle de versão e para quem foi escrita.
+
 ## Estrutura
 
 ### Título
@@ -145,6 +159,9 @@ Percorra o documento procurando todo número, total, percentual, métrica, concl
 
 Corrija qualquer resultado sem referência: acrescente a origem e o cálculo ou, se a origem não for conhecida, sinalize no texto e pergunte ao usuário na entrega. Nunca invente uma fonte. O mesmo vale para qualquer outra lacuna que só o usuário pode preencher, como uma versão, uma credencial ou uma regra de negócio.
 
+### Arquivos da IA
+Procure no documento inteiro por `DOCS`, `CLAUDE`, `CONTEXTO`, `AGENTS`, `.claude` e `.cursor`, inclusive em links, comandos, blocos de código e saídas de células de notebook. Tire toda citação a arquivos de apoio à IA, seguindo a regra "não cite arquivos feitos para a IA".
+
 ## Revisão de naturalidade (obrigatória, por último)
 
 Depois da revisão de consistência, releia todo o texto procurando trechos que soam como escritos por um modelo de IA e reescreva-os para que pareçam escritos por uma pessoa.
@@ -181,4 +198,5 @@ Dependem do contexto, então avalie lendo o texto como um leitor:
 - [ ] Há título e introdução, e o índice existe se o documento tiver 4 seções ou mais.
 - [ ] Há diagrama, com a explicação de como lê-lo, se o documento descreve processo, decisão, arquitetura, interação, estados ou modelo de dados.
 - [ ] As duas revisões foram feitas, na ordem.
+- [ ] Nenhum arquivo de apoio à IA (`DOCS/`, `CLAUDE.md`, `CONTEXTO.md` e parecidos) é citado.
 - [ ] Nada foi inventado: as dúvidas que só o usuário pode resolver foram perguntadas ou sinalizadas no texto.
